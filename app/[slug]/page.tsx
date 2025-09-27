@@ -4,6 +4,10 @@ import { items, type Item } from '@/lib/items'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { drugAPI } from '@/utils/api'
+import { DrugAnalysisResults } from '@/components/DrugAnalysisResults'
+import { MolecularStructure } from '@/components/MolecularStructure'
+import { ErrorDisplay } from '@/components/ErrorDisplay'
+import { LoadingDisplay } from '@/components/LoadingDisplay'
 
 interface PageProps {
   params: {
@@ -76,6 +80,11 @@ const SlugPage = ({ params }: PageProps) => {
     }
   }
 
+  const handleRetry = () => {
+    setError(null)
+    handleAnalysis()
+  }
+
   return (
     <main className="relative flex flex-col items-center justify-center min-h-screen px-32 py-18">
       {/* Background GIF */}
@@ -118,24 +127,29 @@ const SlugPage = ({ params }: PageProps) => {
             <Button
               onClick={handleAnalysis}
               disabled={loading || !input.trim()}
-              className="w-full bg-accent rounded-none w-fit text-black hover:bg-accent disabled:opacity-50 cursor-pointer"
+              className="w-fit bg-accent rounded-none text-black hover:bg-accent disabled:opacity-50 cursor-pointer"
             >
               {loading ? 'Analyzing...' : `Run ${item.title} Analysis`}
             </Button>
 
-            {error && (
-              <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg">
-                <p className="text-red-200">{error}</p>
-              </div>
-            )}
+            {loading && <LoadingDisplay />}
+
+            {error && <ErrorDisplay error={error} onRetry={handleRetry} />}
 
             {output && (
-              <div className="space-y-4">
-                <h3 className="text-xl text-white font-medium">Results</h3>
-                <div className="bg-white/5 border border-white/10 rounded-lg p-6">
-                  <pre className="text-white/90 text-sm overflow-auto whitespace-pre-wrap">
-                    {JSON.stringify(output, null, 2)}
-                  </pre>
+              <div className="space-y-6">
+                <h3 className="text-xl text-white font-medium">Analysis Results</h3>
+                <div className="grid gap-4 md:grid-cols-2 items-center justify-center">
+                  <div className="md:col-span-1">
+                    <DrugAnalysisResults 
+                      data={output} 
+                      analysisType={item.slug} 
+                      smiles={input.trim()} 
+                    />
+                  </div>
+                  <div className="md:col-span-1">
+                    <MolecularStructure smiles={input.trim()} />
+                  </div>
                 </div>
               </div>
             )}

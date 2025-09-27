@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@ai-sdk/ui-utils": "^0.0.20",
-    "@radix-ui/react-slot": "^1.1.0",
+    "@radix-ui/react-progress": "^1.1.7",
+    "@radix-ui/react-slot": "^1.2.3",
     "@types/node": "20.2.4",
     "@types/react": "18.2.7",
     "@types/react-dom": "18.2.4",
@@ -20,7 +21,7 @@
     "@vercel/kv": "^2.0.0",
     "ai": "^4.0.2",
     "autoprefixer": "10.4.14",
-    "class-variance-authority": "^0.7.0",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "concurrently": "^8.0.1",
     "date-fns": "^4.1.0",
