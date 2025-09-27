@@ -1,0 +1,27 @@
+fastapi==0.111.1
+uvicorn[standard]==0.30.3
+pydantic==2.8.2
+
+python-multipart==0.0.9
+requests==2.32.3
+
+# ML Dependencies
+numpy==1.26.4
+pandas==2.1.4
+scikit-learn==1.3.0
+# scikit-learn-intelex==2024.7.0
+# rdkit==2024.3.5
+matplotlib==3.7.2
+tqdm==4.66.5
+
+# Deep Learning for Drug Discovery
+# DeepPurpose - uncomment when needed
+# git+https://github.com/kexinhuang12345/DeepPurpose.git
+# torch
+# tensorflow
+
+# Molecular Visualization
+py3Dmol==2.0.4
+
+# TDC for datasets
+PyTDC==1.1.15

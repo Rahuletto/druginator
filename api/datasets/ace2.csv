@@ -1,0 +1,4 @@
+Molecule ChEMBL ID;Molecule Name;Molecular Weight;#RO5 Violations;Smiles;Standard Value;Standard Units;pChEMBL Value;Standard Type;Standard Relation
+CHEMBL123;Sample Drug 1;300.5;0;CC(=O)OC1=CC=CC=C1C(=O)O;1000;nM;6.0;IC50;=
+CHEMBL124;Sample Drug 2;250.3;0;CCO;5000;nM;5.3;IC50;=
+CHEMBL125;Sample Drug 3;450.7;1;CN1C=NC2=C1C(=O)N(C(=O)N2C)C;500;nM;6.3;IC50;=
