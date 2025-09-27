@@ -2,6 +2,8 @@
 import Image from 'next/image'
 import React from 'react'
 import drug from '@/assets/drug.png'
+import Card from '@/components/Card'
+import { items, type Item } from '@/lib/items'
 
 const page = () => {
   const scrollToFeatures = () => {
@@ -30,11 +32,13 @@ const page = () => {
             />
         </div>
         
-        <div id="features" className='mt-32 flex items-start justify-start w-full min-h-[90vh]'>
-          <h2 className='text-4xl text-white font-medium text-left underline decoration-accent decoration-6'>Features</h2>
+        <div id="features" className='mt-32 flex items-start justify-start w-full min-h-[90vh] flex-col'>
+          <h2 className='text-4xl text-white font-medium text-left underline decoration-accent decoration-6'>Tools</h2>
 
-          <div className='grid grid-cols-3 gap-4'>
-
+          <div className='grid grid-cols-3 gap-4 w-full h-full mt-6'>
+            {items.map((item: Item) => (
+              <Card key={item.slug} {...item} />
+            ))}
           </div>
         </div>
     </main>
