@@ -13,11 +13,24 @@ const page = () => {
     }
   }
   return (
-    <main className='flex flex-col items-center justify-center min-h-screen px-32 py-18'>
-        <div className='flex items-center justify-between w-full min-h-[90vh]'>
+    <main className='relative flex flex-col items-center justify-center min-h-screen px-32 py-18'>
+        <div className='fixed inset-0 w-full h-full'>
+          <video 
+            src="https://res.cloudinary.com/dvude7m7p/video/upload/v1728069187/DrugForge/xgvwhrhiangak73qurm5.mp4" 
+            autoPlay 
+            loop 
+            muted 
+            className='w-full h-full object-cover opacity-15' 
+            style={{
+              filter: "hue-rotate(240deg)"
+            }}
+          />
+        </div>
+        
+        <div className='relative z-10 flex items-center justify-between w-full min-h-[90vh]'>
             <div className='flex flex-col gap-6'>
                 <h1 className='text-6xl text-white underline decoration-accent decoration-6 font-medium tracking-tight'>Druginator</h1>
-                <p className='text-lg text-white/80 max-w-2xl font-light'>Drug discovery doesn’t have to be slow and complicated. With Druginator, you just enter a molecule and instantly see how it might behave toxicity, solubility, binding, and more</p>
+                <p className='text-lg text-white/80 max-w-2xl font-light'>Drug discovery doesn't have to be slow and complicated. With Druginator, you just enter a molecule and instantly see how it might behave toxicity, solubility, binding, and more</p>
 
                 <div className='flex gap-4 mt-8'>
                   <button onClick={() => scrollToFeatures()} className='px-6 py-3 text-lg bg-accent text-black'>Get Started</button>
@@ -32,10 +45,10 @@ const page = () => {
             />
         </div>
         
-        <div id="features" className='mt-32 flex items-start justify-start w-full min-h-[90vh] flex-col'>
+        <div id="features" className='relative z-10 mt-32 flex items-start justify-start w-full min-h-[90vh] pb-24 flex-col'>
           <h2 className='text-4xl text-white font-medium text-left underline decoration-accent decoration-6'>Tools</h2>
 
-          <div className='grid grid-cols-3 gap-4 w-full h-full mt-6'>
+          <div className='grid grid-cols-2 gap-4 w-full h-full mt-6'>
             {items.map((item: Item) => (
               <Card key={item.slug} {...item} />
             ))}

@@ -26,7 +26,7 @@ const Card = ({
                 className="object-cover w-full h-full"
                 priority
             />
-            <div className="absolute inset-0 bg-black/80" aria-hidden="true" />
+            <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
             <div className="absolute top-0 left-0 w-full h-full flex flex-col gap-4 justify-start p-6 z-10">
                 <h3 className='text-2xl font-medium'>{title}</h3>
                 <p className='text-base font-light text-white/70'>{description}</p>
