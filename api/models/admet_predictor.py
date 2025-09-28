@@ -124,12 +124,15 @@ class ADMETPredictor:
             prob = self.models['bbbp'].predict_proba(X)[0, 1]
             prediction = int(prob >= 0.5)
             
+            # Calculate advanced confidence score
+            confidence_score = self._calculate_advanced_confidence(self.models['bbbp'], X, prob)
+            
             results.append({
                 'smiles': smiles,
                 'valid': True,
                 'bbb_permeable': bool(prediction),
                 'probability': float(prob),
-                'confidence': 'high' if abs(prob - 0.5) > 0.3 else 'medium' if abs(prob - 0.5) > 0.1 else 'low'
+                'confidence': float(confidence_score)
             })
         
         return results
@@ -165,6 +168,52 @@ class ADMETPredictor:
             results.append(result)
         
         return results
+    
+    def _calculate_advanced_confidence(self, model, X, prob):
+        """
+        Calculate advanced confidence score using multiple factors
+        
+        Args:
+            model: Trained model
+            X: Feature matrix
+            prob: Predicted probability
+            
+        Returns:
+            Confidence score (0-1 scale, higher = more confident)
+        """
+        # 1. Entropy-based confidence (information theory)
+        epsilon = 1e-8  # Prevent log(0)
+        entropy = -(prob + epsilon) * np.log2(prob + epsilon) - (1 - prob + epsilon) * np.log2(1 - prob + epsilon)
+        entropy_conf = 1 - entropy  # Normalize (max entropy ≈ 1)
+        
+        # 2. Ensemble variance confidence (for Random Forest)
+        ensemble_conf = 1.0
+        if hasattr(model, 'estimators_'):
+            try:
+                # Get predictions from individual trees
+                tree_predictions = np.array([tree.predict_proba(X)[0, 1] for tree in model.estimators_])
+                variance = np.var(tree_predictions)
+                # Convert variance to confidence (lower variance = higher confidence)
+                ensemble_conf = 1 / (1 + 10 * variance)
+            except Exception:
+                ensemble_conf = 1.0
+        
+        # 3. Distance from decision boundary (scaled)
+        boundary_conf = abs(prob - 0.5) * 2
+        
+        # 4. Probability magnitude confidence (extreme values are more confident)
+        magnitude_conf = 2 * max(prob, 1 - prob) - 1  # Scale [0.5, 1] to [0, 1]
+        
+        # Weighted combination of all factors
+        final_confidence = (
+            0.3 * entropy_conf +      # Information theory weight
+            0.3 * ensemble_conf +     # Model uncertainty weight
+            0.2 * boundary_conf +     # Decision boundary weight
+            0.2 * magnitude_conf      # Probability magnitude weight
+        )
+        
+        # Ensure confidence is in [0, 1] range
+        return max(0.0, min(1.0, final_confidence))
 
 
 # Utility functions for ADMET analysis

@@ -161,13 +161,16 @@ class BindingScorePredictor:
                 else:
                     affinity_class = 'very_low'
                 
+                # Calculate confidence score based on distance from neutral score (5)
+                confidence_score = min(1.0, abs(prediction - 5) / 5)  # Scale to 0-1
+                
                 results.append({
                     'drug_smiles': drug,
                     'target_sequence': target[:50] + '...' if len(target) > 50 else target,
                     'valid': True,
                     'binding_score': float(prediction),
                     'affinity_class': affinity_class,
-                    'confidence': 'high' if abs(prediction - 5) > 2 else 'medium'
+                    'confidence': float(confidence_score)
                 })
                 
         except ImportError:
@@ -238,12 +241,15 @@ class SimplifiedBindingPredictor:
         
         estimated_score = (mw_score + logp_score + complexity_score) * 10 / 3
         
+        # For simplified method, confidence is lower since it's heuristic-based
+        confidence_score = 0.3  # Fixed low confidence for simplified method
+        
         return {
             'drug_smiles': drug_smiles,
             'target_sequence': target_sequence[:50] + '...' if len(target_sequence) > 50 else target_sequence,
             'valid': True,
             'binding_score': float(estimated_score),
             'method': 'simplified_heuristic',
-            'confidence': 'low',
+            'confidence': float(confidence_score),
             'note': 'This is a simplified prediction. Use DeepPurpose for accurate results.'
         }
