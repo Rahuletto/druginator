@@ -1,103 +1,110 @@
-'use client'
-import { useState } from 'react'
-import { items, type Item } from '@/lib/items'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { drugAPI } from '@/utils/api'
-import { DrugAnalysisResults } from '@/components/DrugAnalysisResults'
-import { MolecularStructure } from '@/components/MolecularStructure'
-import { ErrorDisplay } from '@/components/ErrorDisplay'
-import { LoadingDisplay } from '@/components/LoadingDisplay'
+"use client";
+import { useId, useState } from "react";
+import { DrugAnalysisResults } from "@/components/DrugAnalysisResults";
+import { ErrorDisplay } from "@/components/ErrorDisplay";
+import { LoadingDisplay } from "@/components/LoadingDisplay";
+import { MolecularStructure } from "@/components/MolecularStructure";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { items } from "@/lib/items";
+import { drugAPI } from "@/utils/api";
 
 interface PageProps {
   params: {
-    slug: string
-  }
+    slug: string;
+  };
 }
 
 const SlugPage = ({ params }: PageProps) => {
-  const [input, setInput] = useState('')
-  const [output, setOutput] = useState<any>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [input, setInput] = useState("");
+  const [output, setOutput] = useState<any>(null);
+  const id = useId();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Find the item matching the slug
-  const item = items.find(item => item.slug === params.slug)
+  const item = items.find((item) => item.slug === params.slug);
 
   if (!item) {
     return (
       <main className="relative flex flex-col items-center justify-center min-h-screen px-32 py-18">
         <div className="text-center">
-          <h1 className="text-4xl text-white font-medium mb-4">Tool Not Found</h1>
-          <p className="text-lg text-white/80">The requested analysis tool could not be found.</p>
+          <h1 className="text-4xl text-white font-medium mb-4">
+            Tool Not Found
+          </h1>
+          <p className="text-lg text-white/80">
+            The requested analysis tool could not be found.
+          </p>
         </div>
       </main>
-    )
+    );
   }
 
   const handleAnalysis = async () => {
     if (!input.trim()) {
-      setError('Please enter a SMILES string')
-      return
+      setError("Please enter a SMILES string");
+      return;
     }
 
-    setLoading(true)
-    setError(null)
-    setOutput(null)
+    setLoading(true);
+    setError(null);
+    setOutput(null);
 
     try {
-      let result
-      const smiles = [input.trim()]
+      let result: any;
+      const smiles = [input.trim()];
 
       switch (item.slug) {
-        case 'bbbp':
-          result = await drugAPI.predictBloodBrainBarrier(smiles)
-          break
-        case 'cyp3a4':
-          result = await drugAPI.predictTargetActivity(smiles, ['CYP3A4'])
-          break
-        case 'cox2':
-          result = await drugAPI.predictTargetActivity(smiles, ['COX2'])
-          break
-        case 'half-life':
-          result = await drugAPI.predictTargetActivity(smiles, ['half_life'])
-          break
-        case 'ace2':
-          result = await drugAPI.predictTargetActivity(smiles, ['ACE2'])
-          break
-        case 'toxicity':
-          result = await drugAPI.predictADMET(smiles, ['toxicity'])
-          break
+        case "bbbp":
+          result = await drugAPI.predictBloodBrainBarrier(smiles);
+          break;
+        case "cyp3a4":
+          result = await drugAPI.predictTargetActivity(smiles, ["CYP3A4"]);
+          break;
+        case "cox2":
+          result = await drugAPI.predictTargetActivity(smiles, ["COX2"]);
+          break;
+        case "half-life":
+          result = await drugAPI.predictTargetActivity(smiles, ["half_life"]);
+          break;
+        case "ace2":
+          result = await drugAPI.predictTargetActivity(smiles, ["ACE2"]);
+          break;
+        case "toxicity":
+          result = await drugAPI.predictToxicity(smiles);
+          break;
         default:
-          throw new Error('Unknown analysis type')
+          throw new Error("Unknown analysis type");
       }
 
-      setOutput(result)
+      setOutput(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Analysis failed')
+      setError(err instanceof Error ? err.message : "Analysis failed");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleRetry = () => {
-    setError(null)
-    handleAnalysis()
-  }
+    setError(null);
+    handleAnalysis();
+  };
 
   return (
     <main className="relative flex flex-col items-center justify-center min-h-screen px-32 py-18">
-      {/* Background GIF */}
       <div className="absolute inset-0 w-screen h-screen">
-        <img 
+        <img
           src={item.gif}
           alt={`${item.title} background`}
           className="w-full h-full object-cover opacity-10"
         />
       </div>
-      
-      {/* Content */}
-        <a href="/" className='bg-white text-black flex items-center justify-center rounded-full text-lg absolute top-8 left-8 w-8 h-8'>{"<"}</a>
+
+      <a
+        href="/"
+        className="bg-white text-black flex items-center justify-center rounded-full text-lg absolute top-8 left-8 w-8 h-8"
+      >
+        {"<"}
+      </a>
       <div className="relative z-10 w-full max-w-4xl">
         <div className="text-center mb-12">
           <h1 className="text-6xl text-white underline decoration-accent decoration-6 font-medium tracking-tight mb-6">
@@ -111,11 +118,14 @@ const SlugPage = ({ params }: PageProps) => {
         <div className="bg-black/20 backdrop-blur-sm rounded-lg p-8 border border-white/10">
           <div className="space-y-6">
             <div>
-              <label htmlFor="smiles-input" className="block text-sm font-medium text-white mb-2">
+              <label
+                htmlFor={id}
+                className="block text-sm font-medium text-white mb-2"
+              >
                 Enter SMILES String
               </label>
               <Textarea
-                id="smiles-input"
+                id={id}
                 placeholder="Enter a SMILES string (e.g., CCO for ethanol)"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -129,7 +139,7 @@ const SlugPage = ({ params }: PageProps) => {
               disabled={loading || !input.trim()}
               className="w-fit bg-accent rounded-none text-black hover:bg-accent disabled:opacity-50 cursor-pointer"
             >
-              {loading ? 'Analyzing...' : `Run ${item.title} Analysis`}
+              {loading ? "Analyzing..." : `Run ${item.title} Analysis`}
             </Button>
 
             {loading && <LoadingDisplay />}
@@ -138,13 +148,15 @@ const SlugPage = ({ params }: PageProps) => {
 
             {output && (
               <div className="space-y-6">
-                <h3 className="text-xl text-white font-medium">Analysis Results</h3>
+                <h3 className="text-xl text-white font-medium">
+                  Analysis Results
+                </h3>
                 <div className="grid gap-4 md:grid-cols-2 items-center justify-center">
                   <div className="md:col-span-1">
-                    <DrugAnalysisResults 
-                      data={output} 
-                      analysisType={item.slug} 
-                      smiles={input.trim()} 
+                    <DrugAnalysisResults
+                      data={output}
+                      analysisType={item.slug}
+                      smiles={input.trim()}
                     />
                   </div>
                   <div className="md:col-span-1">
@@ -157,7 +169,7 @@ const SlugPage = ({ params }: PageProps) => {
         </div>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default SlugPage
+export default SlugPage;

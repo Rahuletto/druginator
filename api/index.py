@@ -54,7 +54,7 @@ class DockingInput(BaseModel):
     smiles: List[str] = Field(..., description="List of SMILES strings to dock")
     receptor_path: str = Field(..., description="Path to receptor PDB file")
     center_x: float = Field(..., description="Binding site center X coordinate")
-    center_y: float = Field(..., description="Binding site center Y coordinate") 
+    center_y: float = Field(..., description="Binding site center Y coordinate")
     center_z: float = Field(..., description="Binding site center Z coordinate")
     max_compounds: int = Field(default=10, description="Maximum compounds to dock")
 
@@ -74,7 +74,7 @@ async def root():
         "version": "2.0.0",
         "features": [
             "Molecular validation and descriptors",
-            "ADMET properties prediction", 
+            "ADMET properties prediction",
             "Target identification",
             "Drug-target binding prediction",
             "Molecular docking",
@@ -123,7 +123,7 @@ async def analyze_drug_likeness(input_data: SMILESInput):
 async def predict_admet_properties(input_data: ADMETPropertiesInput):
     try:
         results = admet_predictor.predict_multiple_properties(
-            input_data.smiles, 
+            input_data.smiles,
             input_data.properties
         )
         return {"results": results}
@@ -149,11 +149,29 @@ async def train_bbbp_model():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/admet/toxicity")
+async def predict_toxicity(input_data: SMILESInput):
+    try:
+        results = admet_predictor.predict_toxicity(input_data.smiles)
+        return {"results": results}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/admet/train-toxicity")
+async def train_toxicity_model():
+    try:
+        results = admet_predictor.train_toxicity_model()
+        return results
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.post("/targets/predict")
 async def predict_target_activity(input_data: TargetPredictionInput):
     try:
         results = target_predictor.predict_multiple_targets(
-            input_data.smiles, 
+            input_data.smiles,
             input_data.targets
         )
         return {"results": results}
@@ -246,15 +264,15 @@ async def get_models_status():
 async def upload_receptor_file(file: UploadFile = File(...)):
     if not file.filename.endswith('.pdb'):
         raise HTTPException(status_code=400, detail="Only PDB files are supported")
-    
+
     temp_path = os.path.join(tempfile.gettempdir(), file.filename)
-    
+
     with open(temp_path, "wb") as buffer:
         content = await file.read()
         buffer.write(content)
-    
+
     analysis = molecular_docker.analyze_binding_site(temp_path)
-    
+
     return {
         "filename": file.filename,
         "path": temp_path,
@@ -265,32 +283,32 @@ async def upload_receptor_file(file: UploadFile = File(...)):
 async def train_target_model(target_name: str, dataset_file: UploadFile = File(...)):
     if not dataset_file.filename.endswith('.csv'):
         raise HTTPException(status_code=400, detail="Only CSV files are supported")
-    
+
     try:
         temp_path = os.path.join(tempfile.gettempdir(), dataset_file.filename)
-        
+
         with open(temp_path, "wb") as buffer:
             content = await dataset_file.read()
             buffer.write(content)
-        
+
         result = target_predictor.train_target_model(target_name, temp_path)
-        
+
         os.remove(temp_path)
-        
+
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/models/train-binding")
 async def train_binding_model(
-    drug_smiles: List[str], 
-    target_sequences: List[str], 
+    drug_smiles: List[str],
+    target_sequences: List[str],
     binding_scores: List[float]
 ):
     try:
         if len(drug_smiles) != len(target_sequences) or len(drug_smiles) != len(binding_scores):
             raise HTTPException(status_code=400, detail="All input lists must have the same length")
-        
+
         result = binding_predictor.train_model(drug_smiles, target_sequences, binding_scores)
         return result
     except Exception as e:

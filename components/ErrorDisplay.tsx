@@ -1,11 +1,11 @@
-'use client'
-import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+"use client";
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ErrorDisplayProps {
-  error: string
-  onRetry?: () => void
+  error: string;
+  onRetry?: () => void;
 }
 
 export const ErrorDisplay = ({ error, onRetry }: ErrorDisplayProps) => {
@@ -22,7 +22,7 @@ export const ErrorDisplay = ({ error, onRetry }: ErrorDisplayProps) => {
           <div className="font-medium mb-2">Error Details:</div>
           <div className="text-sm font-mono">{error}</div>
         </div>
-        
+
         <div className="text-sm text-red-200/80">
           <div className="font-medium mb-2">Possible causes:</div>
           <ul className="list-disc list-inside space-y-1 text-xs">
@@ -45,7 +45,7 @@ export const ErrorDisplay = ({ error, onRetry }: ErrorDisplayProps) => {
 
         {onRetry && (
           <div className="flex justify-center pt-2">
-            <Button 
+            <Button
               onClick={onRetry}
               variant="outline"
               className="border-red-500/50 text-red-200 hover:bg-red-500/20 cursor-pointer"
@@ -56,5 +56,5 @@ export const ErrorDisplay = ({ error, onRetry }: ErrorDisplayProps) => {
         )}
       </CardContent>
     </Card>
-  )
-}
+  );
+};

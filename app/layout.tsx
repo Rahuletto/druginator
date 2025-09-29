@@ -5,9 +5,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Druginator",
-  description:
-    "Druginator is a tool that helps you find drugs",
-  
+  description: "Druginator is a tool that helps you find drugs",
 };
 
 export default function RootLayout({

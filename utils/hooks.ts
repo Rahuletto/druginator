@@ -1,7 +1,7 @@
-import { useState, useCallback, useEffect } from 'react';
-import { drugAPI } from './api';
-import type { ComprehensiveDrugAnalysis } from './drug-analysis';
-import { quickDrugAnalysis, batchDrugAnalysis } from './drug-analysis';
+import { useCallback, useEffect, useState } from "react";
+import { drugAPI } from "./api";
+import type { ComprehensiveDrugAnalysis } from "./drug-analysis";
+import { batchDrugAnalysis, quickDrugAnalysis } from "./drug-analysis";
 
 export function useAPIHealth() {
   const [isHealthy, setIsHealthy] = useState<boolean | null>(null);
@@ -11,7 +11,7 @@ export function useAPIHealth() {
     try {
       setIsLoading(true);
       const health = await drugAPI.healthCheck();
-      setIsHealthy(health.status === 'healthy');
+      setIsHealthy(health.status === "healthy");
     } catch (error) {
       setIsHealthy(false);
     } finally {
@@ -35,10 +35,10 @@ export function useDrugAnalysis() {
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const analysis = await quickDrugAnalysis(smiles);
-      setAnalyses(prev => {
-        const existing = prev.findIndex(a => a.smiles === smiles);
+      setAnalyses((prev) => {
+        const existing = prev.findIndex((a) => a.smiles === smiles);
         if (existing >= 0) {
           const updated = [...prev];
           updated[existing] = analysis;
@@ -46,10 +46,11 @@ export function useDrugAnalysis() {
         }
         return [...prev, analysis];
       });
-      
+
       return analysis;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Analysis failed';
+      const errorMessage =
+        err instanceof Error ? err.message : "Analysis failed";
       setError(errorMessage);
       throw err;
     } finally {
@@ -61,13 +62,14 @@ export function useDrugAnalysis() {
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const results = await batchDrugAnalysis(smilesList);
       setAnalyses(results);
-      
+
       return results;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Batch analysis failed';
+      const errorMessage =
+        err instanceof Error ? err.message : "Batch analysis failed";
       setError(errorMessage);
       throw err;
     } finally {
@@ -81,7 +83,7 @@ export function useDrugAnalysis() {
   }, []);
 
   const removeAnalysis = useCallback((smiles: string) => {
-    setAnalyses(prev => prev.filter(a => a.smiles !== smiles));
+    setAnalyses((prev) => prev.filter((a) => a.smiles !== smiles));
   }, []);
 
   return {
@@ -91,37 +93,42 @@ export function useDrugAnalysis() {
     analyzeSingle,
     analyzeBatch,
     clearAnalyses,
-    removeAnalysis
+    removeAnalysis,
   };
 }
 
 export function useSMILESValidation() {
-  const [validationResults, setValidationResults] = useState<Record<string, boolean>>({});
+  const [validationResults, setValidationResults] = useState<
+    Record<string, boolean>
+  >({});
   const [isValidating, setIsValidating] = useState(false);
 
   const validateSMILES = useCallback(async (smiles: string[]) => {
     try {
       setIsValidating(true);
       const response = await drugAPI.validateSMILES(smiles);
-      
+
       const results: Record<string, boolean> = {};
-      response.results.forEach(result => {
+      response.results.forEach((result) => {
         results[result.smiles] = result.valid;
       });
-      
-      setValidationResults(prev => ({ ...prev, ...results }));
+
+      setValidationResults((prev) => ({ ...prev, ...results }));
       return results;
     } catch (error) {
-      console.error('SMILES validation failed:', error);
+      console.error("SMILES validation failed:", error);
       return {};
     } finally {
       setIsValidating(false);
     }
   }, []);
 
-  const isValid = useCallback((smiles: string) => {
-    return validationResults[smiles] ?? null;
-  }, [validationResults]);
+  const isValid = useCallback(
+    (smiles: string) => {
+      return validationResults[smiles] ?? null;
+    },
+    [validationResults],
+  );
 
   return { validateSMILES, isValid, isValidating, validationResults };
 }
@@ -134,14 +141,17 @@ export function useADMETModels() {
     try {
       setIsTraining(true);
       const result = await drugAPI.trainBBBPModel();
-      
+
       if (result.model_saved) {
-        setTrainedModels(prev => [...prev.filter(m => m !== 'bbbp'), 'bbbp']);
+        setTrainedModels((prev) => [
+          ...prev.filter((m) => m !== "bbbp"),
+          "bbbp",
+        ]);
       }
-      
+
       return result;
     } catch (error) {
-      console.error('BBBP model training failed:', error);
+      console.error("BBBP model training failed:", error);
       throw error;
     } finally {
       setIsTraining(false);
@@ -154,7 +164,7 @@ export function useADMETModels() {
       setTrainedModels(status.admet_models);
       return status;
     } catch (error) {
-      console.error('Failed to check model status:', error);
+      console.error("Failed to check model status:", error);
       return null;
     }
   }, []);
@@ -167,7 +177,7 @@ export function useADMETModels() {
     isTraining,
     trainedModels,
     trainBBBPModel,
-    checkModelStatus
+    checkModelStatus,
   };
 }
 
@@ -182,7 +192,7 @@ export function useTargetPrediction() {
       setLoadedModels(response.loaded_models);
       return response;
     } catch (error) {
-      console.error('Failed to get available targets:', error);
+      console.error("Failed to get available targets:", error);
       return { available_targets: [], loaded_models: [] };
     }
   }, []);
@@ -194,7 +204,7 @@ export function useTargetPrediction() {
   return {
     availableTargets,
     loadedModels,
-    getAvailableTargets
+    getAvailableTargets,
   };
 }
 
@@ -210,30 +220,38 @@ export function useMolecularDocking() {
       setDependencies(deps);
       return deps;
     } catch (error) {
-      console.error('Failed to check docking dependencies:', error);
+      console.error("Failed to check docking dependencies:", error);
       return {};
     } finally {
       setIsChecking(false);
     }
   }, []);
 
-  const dockMolecules = useCallback(async (
-    smiles: string[],
-    receptorPath: string,
-    center: { x: number; y: number; z: number },
-    maxCompounds: number = 10
-  ) => {
-    try {
-      setIsDocking(true);
-      const results = await drugAPI.dockMolecules(smiles, receptorPath, center, maxCompounds);
-      return results;
-    } catch (error) {
-      console.error('Molecular docking failed:', error);
-      throw error;
-    } finally {
-      setIsDocking(false);
-    }
-  }, []);
+  const dockMolecules = useCallback(
+    async (
+      smiles: string[],
+      receptorPath: string,
+      center: { x: number; y: number; z: number },
+      maxCompounds: number = 10,
+    ) => {
+      try {
+        setIsDocking(true);
+        const results = await drugAPI.dockMolecules(
+          smiles,
+          receptorPath,
+          center,
+          maxCompounds,
+        );
+        return results;
+      } catch (error) {
+        console.error("Molecular docking failed:", error);
+        throw error;
+      } finally {
+        setIsDocking(false);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     checkDependencies();
@@ -244,27 +262,29 @@ export function useMolecularDocking() {
     isChecking,
     isDocking,
     checkDependencies,
-    dockMolecules
+    dockMolecules,
   };
 }
 
 export function useFileUpload() {
   const [isUploading, setIsUploading] = useState(false);
-  const [uploadedFiles, setUploadedFiles] = useState<Array<{
-    filename: string;
-    path: string;
-    analysis?: any;
-  }>>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<
+    Array<{
+      filename: string;
+      path: string;
+      analysis?: any;
+    }>
+  >([]);
 
   const uploadReceptorFile = useCallback(async (file: File) => {
     try {
       setIsUploading(true);
       const result = await drugAPI.uploadReceptorFile(file);
-      
-      setUploadedFiles(prev => [...prev, result]);
+
+      setUploadedFiles((prev) => [...prev, result]);
       return result;
     } catch (error) {
-      console.error('File upload failed:', error);
+      console.error("File upload failed:", error);
       throw error;
     } finally {
       setIsUploading(false);
@@ -272,13 +292,13 @@ export function useFileUpload() {
   }, []);
 
   const removeUploadedFile = useCallback((filename: string) => {
-    setUploadedFiles(prev => prev.filter(f => f.filename !== filename));
+    setUploadedFiles((prev) => prev.filter((f) => f.filename !== filename));
   }, []);
 
   return {
     isUploading,
     uploadedFiles,
     uploadReceptorFile,
-    removeUploadedFile
+    removeUploadedFile,
   };
 }

@@ -1,11 +1,13 @@
-'use client'
-import React from 'react'
+"use client";
+import React from "react";
 
 interface LoadingDisplayProps {
-  message?: string
+  message?: string;
 }
 
-export const LoadingDisplay = ({ message = "Analyzing..." }: LoadingDisplayProps) => {
+export const LoadingDisplay = ({
+  message = "Analyzing...",
+}: LoadingDisplayProps) => {
   return (
     <div className="flex items-center justify-center py-8">
       <div className="flex items-center gap-3">
@@ -13,5 +15,5 @@ export const LoadingDisplay = ({ message = "Analyzing..." }: LoadingDisplayProps
         <span className="text-white/80 text-sm">{message}</span>
       </div>
     </div>
-  )
-}
+  );
+};
