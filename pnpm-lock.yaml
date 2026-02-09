@@ -5,12 +5,12 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  source-map-js: 1.2.2
+  zod: 4.6.6
 
 dependencies:
   '@ai-sdk/ui-utils':
     specifier: ^0.0.20
-    version: 0.0.20(zod@3.23.8)
+    version: 0.0.20(zod@4.6.6)
   '@radix-ui/react-progress':
     specifier: ^1.1.7
     version: 1.2.2(@types/react-dom@18.2.4)(@types/react@18.2.7)(react-dom@18.2.0)(react@18.2.0)
@@ -34,7 +34,7 @@ dependencies:
     version: 2.0.0
   ai:
     specifier: ^4.0.2
-    version: 4.0.2(react@18.2.0)(zod@3.23.8)
+    version: 4.0.2(react@18.2.0)(zod@4.6.6)
   autoprefixer:
     specifier: 10.4.14
     version: 10.4.14(postcss@8.4.23)
@@ -104,11 +104,11 @@ dependencies:
 
 packages:
 
-  /@ai-sdk/provider-utils@1.0.5(zod@3.23.8):
+  /@ai-sdk/provider-utils@1.0.5(zod@4.6.6):
     resolution: {integrity: sha512-XfOawxk95X3S43arn2iQIFyWGMi0DTxsf9ETc6t7bh91RPWOOPYN1tsmS5MTKD33OGJeaDQ/gnVRzXUCRBrckQ==}
     engines: {node: '>=18'}
     peerDependencies:
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       zod:
         optional: true
@@ -117,14 +117,14 @@ packages:
       eventsource-parser: 1.1.2
       nanoid: 3.3.6
       secure-json-parse: 2.7.0
-      zod: 3.23.8
+      zod: 4.6.6
     dev: false
 
-  /@ai-sdk/provider-utils@2.0.1(zod@3.23.8):
+  /@ai-sdk/provider-utils@2.0.1(zod@4.6.6):
     resolution: {integrity: sha512-TNg7rPhRtETB2Z9F0JpOvpGii9Fs8EWM8nYy1jEkvSXkrPJ6b/9zVnDdaJsmLFDyrMbOsPJlkblYtmYEQou36w==}
     engines: {node: '>=18'}
     peerDependencies:
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       zod:
         optional: true
@@ -133,7 +133,7 @@ packages:
       eventsource-parser: 3.0.0
       nanoid: 3.3.7
       secure-json-parse: 2.7.0
-      zod: 3.23.8
+      zod: 4.6.6
     dev: false
 
   /@ai-sdk/provider@0.0.14:
@@ -150,53 +150,53 @@ packages:
       json-schema: 0.4.0
     dev: false
 
-  /@ai-sdk/react@1.0.1(react@18.2.0)(zod@3.23.8):
+  /@ai-sdk/react@1.0.1(react@18.2.0)(zod@4.6.6):
     resolution: {integrity: sha512-vonKc5bcUQDkzWhqP/bBagT1Cam81gHuCAWPy52PHv1372OUrLmO2s9ZJPvfORE9ns8H84zT78MWaCf5pb/yiQ==}
     engines: {node: '>=18'}
     peerDependencies:
       react: ^18 || ^19 || ^19.0.0-rc
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       react:
         optional: true
       zod:
         optional: true
     dependencies:
-      '@ai-sdk/provider-utils': 2.0.1(zod@3.23.8)
-      '@ai-sdk/ui-utils': 1.0.1(zod@3.23.8)
+      '@ai-sdk/provider-utils': 2.0.1(zod@4.6.6)
+      '@ai-sdk/ui-utils': 1.0.1(zod@4.6.6)
       react: 18.2.0
       swr: 2.2.5(react@18.2.0)
       throttleit: 2.1.0
-      zod: 3.23.8
+      zod: 4.6.6
     dev: false
 
-  /@ai-sdk/ui-utils@0.0.20(zod@3.23.8):
+  /@ai-sdk/ui-utils@0.0.20(zod@4.6.6):
     resolution: {integrity: sha512-6MRWigzXfuxUcAYEFMLP6cLbALJkg12Iz1Sl+wuPMpB6aw7di2ePiTuNakFUYjgP7TNsW4UxzpypBqqJ1KNB0A==}
     engines: {node: '>=18'}
     peerDependencies:
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       zod:
         optional: true
     dependencies:
-      '@ai-sdk/provider-utils': 1.0.5(zod@3.23.8)
+      '@ai-sdk/provider-utils': 1.0.5(zod@4.6.6)
       secure-json-parse: 2.7.0
-      zod: 3.23.8
+      zod: 4.6.6
     dev: false
 
-  /@ai-sdk/ui-utils@1.0.1(zod@3.23.8):
+  /@ai-sdk/ui-utils@1.0.1(zod@4.6.6):
     resolution: {integrity: sha512-zK7yNixtCve8ng/8+9jUFyLvI+1dPzSHuyIM56p3EeXwJECRt6e8xyk9AZJNskhmDN6jP+qucP2rWlkX3ZQ2gA==}
     engines: {node: '>=18'}
     peerDependencies:
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       zod:
         optional: true
     dependencies:
       '@ai-sdk/provider': 1.0.0
-      '@ai-sdk/provider-utils': 2.0.1(zod@3.23.8)
-      zod: 3.23.8
-      zod-to-json-schema: 3.23.5(zod@3.23.8)
+      '@ai-sdk/provider-utils': 2.0.1(zod@4.6.6)
+      zod: 4.6.6
+      zod-to-json-schema: 3.23.5(zod@4.6.6)
     dev: false
 
   /@alloc/quick-lru@5.2.0:
@@ -710,12 +710,12 @@ packages:
     hasBin: true
     dev: false
 
-  /ai@4.0.2(react@18.2.0)(zod@3.23.8):
+  /ai@4.0.2(react@18.2.0)(zod@4.6.6):
     resolution: {integrity: sha512-Dj17cVKCM+FgsJIAhYv7zT4YsrK3noFsLUxJOnTCVIHhmiNrl6/M6ebwQUOukLR/P2PbVzUQpHzdTvGck2b05Q==}
     engines: {node: '>=18'}
     peerDependencies:
       react: ^18 || ^19 || ^19.0.0-rc
-      zod: ^3.0.0
+      zod: 4.6.6
     peerDependenciesMeta:
       react:
         optional: true
@@ -723,14 +723,14 @@ packages:
         optional: true
     dependencies:
       '@ai-sdk/provider': 1.0.0
-      '@ai-sdk/provider-utils': 2.0.1(zod@3.23.8)
-      '@ai-sdk/react': 1.0.1(react@18.2.0)(zod@3.23.8)
-      '@ai-sdk/ui-utils': 1.0.1(zod@3.23.8)
+      '@ai-sdk/provider-utils': 2.0.1(zod@4.6.6)
+      '@ai-sdk/react': 1.0.1(react@18.2.0)(zod@4.6.6)
+      '@ai-sdk/ui-utils': 1.0.1(zod@4.6.6)
       '@opentelemetry/api': 1.9.0
       jsondiffpatch: 0.6.0
       react: 18.2.0
-      zod: 3.23.8
-      zod-to-json-schema: 3.23.5(zod@3.23.8)
+      zod: 4.6.6
+      zod-to-json-schema: 3.23.5(zod@4.6.6)
     dev: false
 
   /ajv@6.12.6:
@@ -3045,7 +3045,7 @@ packages:
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
       styled-jsx: 5.1.1(react@18.2.0)
-      zod: 3.21.4
+      zod: 4.6.6
     optionalDependencies:
       '@next/swc-darwin-arm64': 13.4.4
       '@next/swc-darwin-x64': 13.4.4
@@ -3333,7 +3333,7 @@ packages:
     dependencies:
       nanoid: 3.3.7
       picocolors: 1.0.1
-      source-map-js: 1.2.2
+      source-map-js: 1.2.0
     dev: false
 
   /postcss@8.4.23:
@@ -3342,7 +3342,7 @@ packages:
     dependencies:
       nanoid: 3.3.7
       picocolors: 1.0.1
-      source-map-js: 1.2.2
+      source-map-js: 1.2.0
     dev: false
 
   /postcss@8.4.49:
@@ -3351,7 +3351,7 @@ packages:
     dependencies:
       nanoid: 3.3.7
       picocolors: 1.1.1
-      source-map-js: 1.2.2
+      source-map-js: 1.2.1
     dev: false
 
   /prelude-ls@1.2.1:
@@ -3674,8 +3674,13 @@ packages:
       react-dom: 18.2.0(react@18.2.0)
     dev: false
 
-  /source-map-js@1.2.2:
-    resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
+  /source-map-js@1.2.0:
+    resolution: {integrity: sha512-itJW8lvSA0TXEphiRoawsCksnlf8SyvmFzIhltqAHluXd88pkCd+cXJVHTDwdCr0IzwptSm035IHQktUu1QUMg==}
+    engines: {node: '>=0.10.0'}
+    dev: false
+
+  /source-map-js@1.2.1:
+    resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
     dev: false
 
@@ -4281,20 +4286,16 @@ packages:
     engines: {node: '>=10'}
     dev: false
 
-  /zod-to-json-schema@3.23.5(zod@3.23.8):
+  /zod-to-json-schema@3.23.5(zod@4.6.6):
     resolution: {integrity: sha512-5wlSS0bXfF/BrL4jPAbz9da5hDlDptdEppYfe+x4eIJ7jioqKG9uUxOwPzqof09u/XeVdrgFu29lZi+8XNDJtA==}
     peerDependencies:
-      zod: ^3.23.3
+      zod: 4.6.6
     dependencies:
-      zod: 3.23.8
+      zod: 4.6.6
     dev: false
 
-  /zod@3.21.4:
-    resolution: {integrity: sha512-m46AKbrzKVzOzs/DZgVnG5H55N1sv1M8qZU3A8RIKbs3mrACDNeIOeilDymVb2HdmP8uwshOCF4uJ8uM9rCqJw==}
-    dev: false
-
-  /zod@3.23.8:
-    resolution: {integrity: sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==}
+  /zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
     dev: false
 
   /zwitch@2.0.4:
