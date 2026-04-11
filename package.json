@@ -45,7 +45,11 @@
   },
   "pnpm": {
     "overrides": {
-      "ai": "5.0.52"
+      "ai": "5.0.52",
+      "brace-expansion": "2.1.7"
     }
+  },
+  "overrides": {
+    "brace-expansion": "2.1.7"
   }
 }
