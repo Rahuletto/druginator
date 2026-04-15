@@ -3,7 +3,7 @@ uvicorn[standard]==0.30.3
 pydantic==2.8.2
 
 python-multipart==0.0.31
-requests==2.32.3
+requests==2.33.0
 
 # ML Dependencies
 numpy==1.26.4
