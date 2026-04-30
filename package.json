@@ -47,7 +47,8 @@
     "overrides": {
       "ai": "5.0.52",
       "cross-spawn": "7.1.1",
-      "glob": "14.0.6"
+      "glob": "14.0.6",
+      "js-yaml": "4.3.2"
     }
   },
   "overrides": {
@@ -58,6 +59,7 @@
     "flatted": "3.4.2",
     "next": "15.5.29",
     "glob": "14.0.6",
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.8",
+    "js-yaml": "4.3.2"
   }
 }
