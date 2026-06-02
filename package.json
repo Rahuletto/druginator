@@ -47,7 +47,8 @@
     "overrides": {
       "ai": "5.0.52",
       "cross-spawn": "7.1.1",
-      "glob": "14.0.6"
+      "glob": "14.0.6",
+      "mdast-util-to-hast": "13.2.1"
     }
   },
   "overrides": {
@@ -64,6 +65,7 @@
     "postcss-selector-parser": "6.1.5",
     "@ai-sdk/provider-utils": "3.0.28",
     "zod": "4.6.7",
-    "@babel/runtime": "7.26.10"
+    "@babel/runtime": "7.26.10",
+    "mdast-util-to-hast": "13.2.1"
   }
 }
