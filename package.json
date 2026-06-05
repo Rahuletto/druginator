@@ -46,10 +46,12 @@
   "pnpm": {
     "overrides": {
       "ai": "5.0.52",
-      "brace-expansion": "2.1.7"
+      "cross-spawn": "7.1.1"
     }
   },
   "overrides": {
+    "cross-spawn": "7.1.1",
+    "shell-quote": "1.9.0",
     "brace-expansion": "2.1.7"
   }
 }
