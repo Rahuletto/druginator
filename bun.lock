@@ -45,6 +45,7 @@
     "cross-spawn": "7.1.1",
     "flatted": "3.4.2",
     "glob": "14.0.6",
+    "lodash": "4.18.1",
     "minimatch": "11.0.8",
     "next": "15.5.29",
     "picomatch": "4.0.4",
