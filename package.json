@@ -44,11 +44,11 @@
     "usehooks-ts": "^3.1.0"
   },
   "overrides": {
-    "shell-quote": "1.9.0"
+    "brace-expansion": "2.1.7"
   },
   "pnpm": {
     "overrides": {
-      "shell-quote": "1.9.0"
+      "brace-expansion": "2.1.7"
     }
   }
 }
