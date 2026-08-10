@@ -45,7 +45,11 @@
   },
   "pnpm": {
     "overrides": {
-      "ai": "5.0.52"
+      "ai": "5.0.52",
+      "flatted": "3.4.2"
     }
+  },
+  "overrides": {
+    "flatted": "3.4.2"
   }
 }
