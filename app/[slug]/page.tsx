@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { DrugAnalysisResults } from "@/components/DrugAnalysisResults";
 import { ErrorDisplay } from "@/components/ErrorDisplay";
 import { LoadingDisplay } from "@/components/LoadingDisplay";
@@ -10,9 +10,9 @@ import { items } from "@/lib/items";
 import { drugAPI } from "@/utils/api";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 const SlugPage = ({ params }: PageProps) => {
@@ -21,8 +21,23 @@ const SlugPage = ({ params }: PageProps) => {
   const id = useId();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [slug, setSlug] = useState<string | null>(null);
 
-  const item = items.find((item) => item.slug === params.slug);
+  useEffect(() => {
+    let alive = true;
+    Promise.resolve(params).then((resolved) => {
+      if (alive) setSlug(resolved.slug);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [params]);
+
+  const item = items.find((item) => item.slug === slug);
+
+  if (slug === null) {
+    return null;
+  }
 
   if (!item) {
     return (
