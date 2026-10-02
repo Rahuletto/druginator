@@ -44,11 +44,11 @@
     "usehooks-ts": "^3.1.0"
   },
   "overrides": {
-    "flatted": "3.4.2"
+    "glob": "14.0.6"
   },
   "pnpm": {
     "overrides": {
-      "flatted": "3.4.2"
+      "glob": "14.0.6"
     }
   }
 }
