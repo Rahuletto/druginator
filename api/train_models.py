@@ -23,7 +23,7 @@ def train_admet_models():
     print("\n2. Training Toxicity (Tox21) Model...")
     try:
         result = admet_predictor.train_toxicity_model()
-        print(f"✅ Toxicity Model Training Complete!")
+        print("✅ Toxicity Model Training Complete!")
         print(f"   - Train AUC: {result['train_auc']:.4f}")
         print(f"   - Test AUC: {result['test_auc']:.4f}")
         print(f"   - Model Saved: {result['model_saved']}")

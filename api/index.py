@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any, Tuple
+from typing import List, Optional
 import uvicorn
 import os
 import tempfile
@@ -204,7 +204,7 @@ async def predict_binding_scores(input_data: BindingPredictionInput):
             input_data.target_sequences
         )
         return {"results": results}
-    except Exception as e:
+    except Exception:
         results = []
         for drug, target in zip(input_data.drug_smiles, input_data.target_sequences):
             result = simplified_binding_predictor.predict_simplified_binding(drug, target)
