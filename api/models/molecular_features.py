@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import AllChem, DataStructs
-from typing import List, Tuple, Optional
+from typing import Tuple, Optional
 
 
 class MolecularFeaturizer:
@@ -66,7 +66,7 @@ def validate_smiles(smiles: str) -> bool:
     try:
         mol = Chem.MolFromSmiles(smiles)
         return mol is not None
-    except:
+    except Exception:
         return False
 
 

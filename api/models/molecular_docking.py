@@ -6,10 +6,9 @@ import os
 import subprocess
 import tempfile
 from typing import Dict, List, Optional, Tuple
-import pandas as pd
 import numpy as np
 
-from .molecular_features import validate_smiles, optimize_molecular_conformation
+from .molecular_features import validate_smiles
 
 
 class MolecularDocker:

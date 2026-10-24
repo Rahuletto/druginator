@@ -3,14 +3,14 @@ Drug-Target Binding Score Prediction Module
 Uses deep learning models to predict binding affinity between drugs and targets
 """
 import numpy as np
-import pandas as pd
 import pickle
 import os
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List
 import warnings
-warnings.filterwarnings("ignore")
 
 from .molecular_features import validate_smiles
+
+warnings.filterwarnings("ignore")
 
 
 class BindingScorePredictor:
