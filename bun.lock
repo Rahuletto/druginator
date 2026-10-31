@@ -40,6 +40,7 @@
     },
   },
   "overrides": {
+    "ajv": "6.14.0",
     "brace-expansion": "2.1.7",
     "browserslist": "4.28.7",
     "cross-spawn": "7.1.1",
@@ -289,7 +290,7 @@
 
     "ai": ["ai@5.0.296", "", { "dependencies": { "@ai-sdk/gateway": "2.0.187", "@ai-sdk/provider": "2.0.5", "@ai-sdk/provider-utils": "3.0.48", "@opentelemetry/api": "1.9.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-s+sFI6rg/7AzejIv2K4WV2rh7G8Nnb2FG+6VBrWzJsal5bsvW0An2vO0X8cRH2YTXrxjJwBxh2Cf81rpVEwHJw=="],
 
-    "ajv": ["ajv@6.15.0", "", { "dependencies": { "fast-deep-equal": "^3.1.1", "fast-json-stable-stringify": "^2.0.0", "json-schema-traverse": "^0.4.1", "uri-js": "^4.2.2" } }, "sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw=="],
+    "ajv": ["ajv@6.14.0", "", { "dependencies": { "fast-deep-equal": "^3.1.1", "fast-json-stable-stringify": "^2.0.0", "json-schema-traverse": "^0.4.1", "uri-js": "^4.2.2" } }, "sha512-IWrosm/yrn43eiKqkfkHis7QioDleaXQHdDVPKg0FSwwd/DuvyX79TZnFOnYpB7dcsFAMmtFztZuXPDvSePkFw=="],
 
     "ansi-regex": ["ansi-regex@5.0.1", "", {}, "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ=="],
 
