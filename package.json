@@ -45,7 +45,11 @@
   },
   "pnpm": {
     "overrides": {
-      "ai": "5.0.52"
+      "ai": "5.0.52",
+      "cross-spawn": "7.1.1"
     }
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1"
   }
 }
