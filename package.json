@@ -45,7 +45,11 @@
   },
   "pnpm": {
     "overrides": {
-      "ai": "5.0.52"
+      "ai": "5.0.52",
+      "shell-quote": "1.9.0"
     }
+  },
+  "overrides": {
+    "shell-quote": "1.9.0"
   }
 }
