@@ -45,7 +45,11 @@
   },
   "pnpm": {
     "overrides": {
-      "ai": "5.0.52"
+      "ai": "5.0.52",
+      "browserslist": "4.28.7"
     }
+  },
+  "overrides": {
+    "browserslist": "4.28.7"
   }
 }
