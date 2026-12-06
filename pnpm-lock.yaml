@@ -8,6 +8,7 @@ overrides:
   ai: 5.0.52
   cross-spawn: 7.1.1
   glob: 14.0.6
+  shell-quote: 1.12.0
 
 importers:
 
