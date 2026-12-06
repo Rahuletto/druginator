@@ -57,6 +57,7 @@
     "browserslist": "4.28.7",
     "flatted": "3.4.2",
     "next": "15.5.29",
-    "glob": "14.0.6"
+    "glob": "14.0.6",
+    "minimatch": "11.0.8"
   }
 }
