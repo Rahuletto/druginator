@@ -63,6 +63,7 @@
     "postcss": "8.5.23",
     "postcss-selector-parser": "6.1.5",
     "@ai-sdk/provider-utils": "3.0.28",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@babel/runtime": "7.26.10"
   }
 }
